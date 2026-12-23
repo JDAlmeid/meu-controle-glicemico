@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1769aa">
+  <meta name="description" content="Protótipo educativo para registro de glicemia, alimentação e medicamentos.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Meu Controle Glicêmico</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">♥</div>
+    <div><strong>Meu Controle Glicêmico</strong><small>Seu acompanhamento em um só lugar</small></div>
+    <button id="installBtn" class="ghost hidden" type="button">Instalar</button>
+  </header>
+
+  <main class="container">
+    <section class="notice" role="note">
+      <strong>Protótipo de testes — não use dados reais de saúde.</strong>
+      <p>Os registros ficam somente neste navegador, sem conta, criptografia ou cópia de segurança. Não é um dispositivo médico e não fornece diagnóstico, metas individuais ou doses de medicamentos/insulina.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Navegação principal">
+      <button class="tab active" data-tab="inicio">Visão geral</button>
+      <button class="tab" data-tab="glicemia">Glicemia</button>
+      <button class="tab" data-tab="alimentacao">Alimentação</button>
+      <button class="tab" data-tab="medicamentos">Medicamentos</button>
+      <button class="tab" data-tab="relatorios">Relatórios</button>
+    </nav>
+
+    <section id="inicio" class="view active">
+      <div class="heading"><div><p class="eyebrow">PAINEL</p><h1>Olá! Vamos acompanhar seu dia.</h1><p class="muted" id="todayLabel"></p></div></div>
+      <div class="stats">
+        <article class="stat"><span>Registros de glicemia</span><strong id="statCount">0</strong><small>neste navegador</small></article>
+        <article class="stat"><span>Média dos registros</span><strong id="statAverage">—</strong><small>mg/dL · apenas cálculo</small></article>
+        <article class="stat"><span>Carboidratos registrados</span><strong id="statCarbs">0 g</strong><small>refeições salvas</small></article>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Últimas medições</h2><button class="text-button" data-go="glicemia">Registrar glicemia</button></div>
+        <div id="recentGlucose" class="empty">Nenhuma medição registrada.</div>
+      </div>
+      <div class="panel">
+        <h2>Como usar este protótipo</h2>
+        <ol class="steps">
+          <li>Registre uma medição com o contexto correto (jejum, antes/depois da refeição etc.).</li>
+          <li>Registre alimentos e quantidades para estimar carboidratos.</li>
+          <li>Cadastre a medicação exatamente como consta na prescrição e registre o uso.</li>
+          <li>Exporte os dados de teste para visualizar o formato do relatório.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="glicemia" class="view">
+      <div class="heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h1>Registrar glicemia</h1><p class="muted">Informe o valor medido e em que momento a medição ocorreu.</p></div></div>
+      <form id="glucoseForm" class="panel form-grid">
+        <label>Glicemia (mg/dL)<input id="glucoseValue" type="number" min="1" max="1000" step="1" required placeholder="Ex.: 125"></label>
+        <label>Momento da medição
+          <select id="glucoseContext">
+            <option>Em jejum</option><option>Antes do café da manhã</option><option>Após o café da manhã</option>
+            <option>Antes do almoço</option><option>Após o almoço</option><option>Antes do jantar</option>
+            <option>Após o jantar</option><option>Ao deitar</option><option>Outro momento</option>
+          </select>
+        </label>
+        <label>Data e hora<input id="glucoseDate" type="datetime-local" required></label>
+        <label class="full">Observações (opcional)<textarea id="glucoseNotes" rows="2" placeholder="Ex.: caminhada, refeição recente, sintomas..."></textarea></label>
+        <div class="full"><button class="primary" type="submit">Salvar medição de teste</button><p class="form-message" id="glucoseMessage" aria-live="polite"></p></div>
+      </form>
+      <div class="panel"><h2>Histórico</h2><div id="glucoseList" class="list empty">Nenhum registro.</div></div>
+    </section>
+
+    <section id="alimentacao" class="view">
+      <div class="heading"><div><p class="eyebrow">DIÁRIO ALIMENTAR</p><h1>Registrar refeição</h1><p class="muted">Estimativa de carboidratos a partir de valores ilustrativos por 100 g.</p></div></div>
+      <form id="foodForm" class="panel form-grid">
+        <label>Refeição<select id="mealType"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Ceia</option></select></label>
+        <label>Alimento<select id="foodSelect"></select></label>
+        <label>Quantidade (g)<input id="foodGrams" type="number" min="1" max="2000" value="100" required></label>
+        <div class="estimate"><span>Carboidratos estimados</span><strong id="foodEstimate">— g</strong></div>
+        <label class="full">Data e hora<input id="foodDate" type="datetime-local" required></label>
+        <label class="full">Observações (opcional)<textarea id="foodNotes" rows="2" placeholder="Marca, preparo ou detalhes da porção..."></textarea></label>
+        <div class="full"><button class="primary" type="submit">Salvar alimento de teste</button><p class="form-message" id="foodMessage" aria-live="polite"></p></div>
+      </form>
+      <div class="panel"><h2>Alimentos registrados</h2><div id="foodList" class="list empty">Nenhum alimento registrado.</div></div>
+      <p class="muted small">Valores nutricionais variam por variedade, marca, preparo e fonte. Esta pequena lista é demonstrativa, não substitui rótulos nem uma base nutricional validada.</p>
+    </section>
+
+    <section id="medicamentos" class="view">
+      <div class="heading"><div><p class="eyebrow">TRATAMENTO</p><h1>Medicamentos e insulina</h1><p class="muted">Cadastre somente as informações que já constam na sua prescrição.</p></div></div>
+      <form id="medForm" class="panel form-grid">
+        <label>Nome<input id="medName" required placeholder="Nome conforme receita"></label>
+        <label>Tipo<select id="medType"><option>Comprimido</option><option>Insulina</option><option>Outro</option></select></label>
+        <label>Dose prescrita (texto)<input id="medDose" required placeholder="Ex.: conforme receita"></label>
+        <label>Horário prescrito<input id="medTime" placeholder="Ex.: 08:00"></label>
+        <label class="full">Observações da prescrição<textarea id="medNotes" rows="2" placeholder="Instruções já fornecidas pelo profissional..."></textarea></label>
+        <div class="full"><button class="primary" type="submit">Cadastrar medicamento de teste</button><p class="form-message" id="medMessage" aria-live="polite"></p></div>
+      </form>
+      <div class="panel"><h2>Medicamentos cadastrados</h2><div id="medList" class="list empty">Nenhum medicamento cadastrado.</div></div>
+      <div class="panel warning"><strong>Atenção:</strong> este protótipo não calcula dose, não recomenda ajuste e não confirma que o medicamento foi efetivamente administrado. Siga a prescrição e confirme dúvidas com sua equipe de saúde.</div>
+    </section>
+
+    <section id="relatorios" class="view">
+      <div class="heading"><div><p class="eyebrow">DADOS</p><h1>Relatórios de teste</h1><p class="muted">Exporte os registros deste navegador em arquivos CSV.</p></div></div>
+      <div class="panel">
+        <h2>Resumo</h2><p id="reportSummary" class="muted">Ainda não há dados.</p>
+        <div class="export-actions"><button id="exportGlucose" class="secondary">Exportar glicemias (CSV)</button><button id="exportFood" class="secondary">Exportar alimentação (CSV)</button><button id="exportMeds" class="secondary">Exportar medicamentos (CSV)</button></div>
+      </div>
+      <div class="panel danger-zone"><h2>Dados locais</h2><p class="muted">Apagar todos os dados de teste armazenados neste navegador.</p><button id="clearData" class="danger">Apagar dados deste protótipo</button><p id="clearMessage" class="form-message" aria-live="polite"></p></div>
+    </section>
+    <footer>Meu Controle Glicêmico · Protótipo 0.1 · Não substitui acompanhamento profissional.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

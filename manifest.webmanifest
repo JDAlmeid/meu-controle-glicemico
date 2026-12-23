@@ -1,0 +1,10 @@
+{
+  "name": "Meu Controle Glicêmico",
+  "short_name": "Meu Controle",
+  "description": "Protótipo educativo de acompanhamento glicêmico.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fc",
+  "theme_color": "#1769aa",
+  "icons": []
+}
